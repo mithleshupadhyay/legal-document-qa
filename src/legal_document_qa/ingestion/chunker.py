@@ -16,7 +16,7 @@ MARKDOWN_STRONG_HEADING_PATTERN = re.compile(r"^\*\*(.+?)\*\*$")
 
 
 @dataclass(frozen=True)
-class TextSegment:
+class _TextSegment:
     section: str
     start_char: int
     end_char: int
@@ -57,7 +57,7 @@ def chunk_document(
     source_path = _normalize_source_path(document.source_path)
     document_id = build_document_id(source_path)
     sections = _document_sections(document)
-    chunk_segments: list[TextSegment] = []
+    chunk_segments: list[_TextSegment] = []
 
     for section in sections:
         for segment in _split_text(
@@ -67,7 +67,7 @@ def chunk_document(
             chunk_overlap=chunk_overlap,
         ):
             chunk_segments.append(
-                TextSegment(
+                _TextSegment(
                     section=section.section,
                     start_char=segment.start_char,
                     end_char=segment.end_char,
@@ -122,10 +122,10 @@ def _normalize_source_path(source_path: str) -> str:
     return path_value
 
 
-def _document_sections(document: SourceDocument) -> list[TextSegment]:
+def _document_sections(document: SourceDocument) -> list[_TextSegment]:
     if not document.source_path.casefold().endswith(".md"):
         return [
-            TextSegment(
+            _TextSegment(
                 section=document.document_title,
                 start_char=0,
                 end_char=len(document.text),
@@ -133,7 +133,7 @@ def _document_sections(document: SourceDocument) -> list[TextSegment]:
             )
         ]
 
-    sections: list[TextSegment] = []
+    sections: list[_TextSegment] = []
     heading_path: list[tuple[int, str]] = []
     current_section = document.document_title
     current_start = 0
@@ -142,7 +142,11 @@ def _document_sections(document: SourceDocument) -> list[TextSegment]:
 
     for line in document.text.splitlines(keepends=True):
         stripped_line = line.strip()
-        active_fence_marker = _fence_marker(stripped_line)
+        active_fence_marker: str | None = None
+        if stripped_line.startswith("```"):
+            active_fence_marker = "```"
+        elif stripped_line.startswith("~~~"):
+            active_fence_marker = "~~~"
         if active_fence_marker:
             if fence_marker is None:
                 fence_marker = active_fence_marker
@@ -181,21 +185,13 @@ def _document_sections(document: SourceDocument) -> list[TextSegment]:
     if sections:
         return sections
     return [
-        TextSegment(
+        _TextSegment(
             section=document.document_title,
             start_char=0,
             end_char=len(document.text),
             text=document.text,
         )
     ]
-
-
-def _fence_marker(line: str) -> str | None:
-    if line.startswith("```"):
-        return "```"
-    if line.startswith("~~~"):
-        return "~~~"
-    return None
 
 
 def _markdown_heading(line: str) -> tuple[int, str] | None:
@@ -210,7 +206,7 @@ def _markdown_heading(line: str) -> tuple[int, str] | None:
 
 
 def _append_section(
-    sections: list[TextSegment],
+    sections: list[_TextSegment],
     *,
     section: str,
     text: str,
@@ -233,7 +229,7 @@ def _append_section(
         return
 
     sections.append(
-        TextSegment(
+        _TextSegment(
             section=section,
             start_char=normalized_start,
             end_char=normalized_end,
@@ -248,8 +244,8 @@ def _split_text(
     base_offset: int,
     chunk_size: int,
     chunk_overlap: int,
-) -> list[TextSegment]:
-    segments: list[TextSegment] = []
+) -> list[_TextSegment]:
+    segments: list[_TextSegment] = []
     cursor = 0
 
     while cursor < len(text):
@@ -274,7 +270,7 @@ def _split_text(
         segment_end = end - trailing_whitespace
         if segment_start < segment_end:
             segments.append(
-                TextSegment(
+                _TextSegment(
                     section="",
                     start_char=base_offset + segment_start,
                     end_char=base_offset + segment_end,

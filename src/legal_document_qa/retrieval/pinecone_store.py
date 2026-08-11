@@ -6,6 +6,7 @@ from typing import Any
 
 from pinecone import PineconeAsyncio, ServerlessSpec
 from pinecone.async_client.async_index import AsyncIndex
+from pinecone.errors import NotFoundError
 from pydantic import ValidationError
 
 from legal_document_qa.shared.config import Settings
@@ -82,11 +83,17 @@ class PineconeVectorStore:
         logger.info(
             f"[Pinecone] Resetting namespace={self._settings.pinecone_namespace}"
         )
-        await index.delete(
-            delete_all=True,
-            namespace=self._settings.pinecone_namespace,
-            timeout=float(self._settings.provider_timeout_seconds),
-        )
+        try:
+            await index.delete(
+                delete_all=True,
+                namespace=self._settings.pinecone_namespace,
+                timeout=float(self._settings.provider_timeout_seconds),
+            )
+        except NotFoundError:
+            logger.info(
+                f"[Pinecone] Namespace already empty "
+                f"namespace={self._settings.pinecone_namespace}"
+            )
 
     async def upsert_chunks(
         self,

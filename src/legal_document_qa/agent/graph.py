@@ -270,7 +270,7 @@ def build_qa_graph(
     )
     graph_builder.add_conditional_edges(
         AgentNodeName.GRADE_CONTEXT.value,
-        _route_after_context_grade,
+        route_after_context_grade,
         {
             AgentNodeName.GENERATE_ANSWER.value: AgentNodeName.GENERATE_ANSWER.value,
             AgentNodeName.REFUSE_ANSWER.value: AgentNodeName.REFUSE_ANSWER.value,
@@ -335,7 +335,7 @@ async def run_qa_graph(
     )
 
 
-def _route_after_context_grade(
+def route_after_context_grade(
     graph_state: AgentGraphState,
 ) -> Literal["generate_answer", "refuse_answer"]:
     grade = graph_state["context_grade"]

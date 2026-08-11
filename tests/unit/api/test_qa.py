@@ -4,6 +4,7 @@ from typing import Any
 
 from fastapi.testclient import TestClient
 
+from legal_document_qa import main as main_module
 from legal_document_qa.main import app
 from legal_document_qa.shared.config import Settings
 from legal_document_qa.shared.dependencies import get_application_services
@@ -131,7 +132,17 @@ def test_ask_rejects_whitespace_question() -> None:
     assert response.status_code == 422
 
 
-def test_ask_returns_503_when_provider_configuration_is_missing() -> None:
+def test_ask_returns_503_when_provider_configuration_is_missing(monkeypatch) -> None:
+    monkeypatch.setattr(
+        main_module,
+        "settings",
+        Settings(
+            _env_file=None,
+            GEMINI_API_KEY="",
+            PINECONE_API_KEY="",
+        ),
+    )
+
     with TestClient(app) as client:
         response = client.post("/ask", json={"question": "Who are the parties?"})
 

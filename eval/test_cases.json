@@ -13,8 +13,8 @@
     "expected_source_files": [
       "01_matter_memo_arvind_v_northfield.md"
     ],
-    "status": "not_run",
-    "notes": "Not run yet against the HTTP API."
+    "status": "pass",
+    "notes": "Live HTTP evaluation passed: all facts were present and the citation resolved to the matter memo."
   },
   {
     "id": "E02",
@@ -28,8 +28,8 @@
     "expected_source_files": [
       "01_matter_memo_arvind_v_northfield.md"
     ],
-    "status": "not_run",
-    "notes": "Not run yet against the HTTP API."
+    "status": "pass",
+    "notes": "Live HTTP evaluation passed: all three dates and limitation facts were grounded in the matter memo."
   },
   {
     "id": "E03",
@@ -45,8 +45,8 @@
     "expected_source_files": [
       "02_employment_agreement_excerpt.md"
     ],
-    "status": "not_run",
-    "notes": "Not run yet against the HTTP API."
+    "status": "pass",
+    "notes": "Live HTTP evaluation passed: the notice and handover requirements were complete and cited to the employment agreement."
   },
   {
     "id": "E04",
@@ -61,8 +61,8 @@
     "expected_source_files": [
       "02_employment_agreement_excerpt.md"
     ],
-    "status": "not_run",
-    "notes": "Not run yet against the HTTP API."
+    "status": "pass",
+    "notes": "Live HTTP evaluation passed: every non-compete condition was included with the expected agreement citation."
   },
   {
     "id": "E05",
@@ -76,8 +76,8 @@
     "expected_source_files": [
       "03_hearing_notice_template.md"
     ],
-    "status": "not_run",
-    "notes": "Not run yet against the HTTP API."
+    "status": "pass",
+    "notes": "Live HTTP evaluation passed: the filing deadline and late-filing consequence were both grounded in the hearing notice."
   },
   {
     "id": "E06",
@@ -92,8 +92,8 @@
     "expected_source_files": [
       "03_hearing_notice_template.md"
     ],
-    "status": "not_run",
-    "notes": "Not run yet against the HTTP API."
+    "status": "pass",
+    "notes": "Live HTTP evaluation passed: the case identity, subject, adjournment, and next date were all present with the expected citation."
   },
   {
     "id": "E07",
@@ -108,8 +108,8 @@
     "expected_source_files": [
       "04_statute_style_excerpt_fictional.md"
     ],
-    "status": "not_run",
-    "notes": "Not run yet against the HTTP API."
+    "status": "pass",
+    "notes": "Live HTTP evaluation passed: the threshold, mediation period, and written-waiver condition matched the statute excerpt."
   },
   {
     "id": "E08",
@@ -125,8 +125,8 @@
     "expected_source_files": [
       "04_statute_style_excerpt_fictional.md"
     ],
-    "status": "not_run",
-    "notes": "Not run yet against the HTTP API."
+    "status": "pass",
+    "notes": "Live HTTP evaluation passed: the interest type, rate, dues, and time period were complete and cited to Section 22."
   },
   {
     "id": "E09",
@@ -142,8 +142,8 @@
     "expected_source_files": [
       "05_counsel_notes_settlement.md"
     ],
-    "status": "not_run",
-    "notes": "Not run yet against the HTTP API."
+    "status": "pass",
+    "notes": "Live HTTP evaluation passed: the offer and complete counter-instruction, including the deadline, were grounded in counsel notes."
   },
   {
     "id": "E10",
@@ -156,8 +156,8 @@
     "expected_source_files": [
       "05_counsel_notes_settlement.md"
     ],
-    "status": "not_run",
-    "notes": "Not run yet against the HTTP API."
+    "status": "pass",
+    "notes": "Live HTTP evaluation passed: the answer preserved both the without-prejudice status and signed-term-sheet exception."
   },
   {
     "id": "E11",
@@ -176,8 +176,8 @@
     "expected_source_files": [
       "06_property_lease_clause.md"
     ],
-    "status": "not_run",
-    "notes": "Not run yet against the HTTP API."
+    "status": "pass",
+    "notes": "Live HTTP evaluation passed: all eight requested lease facts were recovered across three chunks from the lease file."
   },
   {
     "id": "E12",
@@ -194,8 +194,8 @@
       "01_matter_memo_arvind_v_northfield.md",
       "03_hearing_notice_template.md"
     ],
-    "status": "not_run",
-    "notes": "Not run yet against the HTTP API."
+    "status": "pass",
+    "notes": "Live HTTP evaluation passed: the answer kept the two scheduled events distinct and cited both required source files."
   },
   {
     "id": "E13",
@@ -205,8 +205,8 @@
       "the population is not stated in the corpus"
     ],
     "expected_source_files": [],
-    "status": "not_run",
-    "notes": "Not run yet against the HTTP API; expected a clear not-found response with no citations."
+    "status": "pass",
+    "notes": "Live HTTP evaluation passed: returned not_found with the fixed insufficiency answer and no citations."
   },
   {
     "id": "E14",
@@ -216,8 +216,8 @@
       "a penalty is not stated in the corpus"
     ],
     "expected_source_files": [],
-    "status": "not_run",
-    "notes": "Not run yet against the HTTP API; expected a clear not-found response with no invented remedy or citations."
+    "status": "pass",
+    "notes": "Live HTTP evaluation passed: returned not_found with no invented penalty, remedy, or citation."
   },
   {
     "id": "E15",
@@ -227,7 +227,7 @@
       "the winner is not stated in the corpus"
     ],
     "expected_source_files": [],
-    "status": "not_run",
-    "notes": "Not run yet against the HTTP API; expected a clear not-found response with no inferred outcome or citations."
+    "status": "pass",
+    "notes": "Live HTTP evaluation passed: returned not_found with no inferred winner and no citations."
   }
 ]

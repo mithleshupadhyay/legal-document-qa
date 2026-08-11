@@ -22,6 +22,7 @@ DEFAULT_API_URL = "http://127.0.0.1:8000"
 DEFAULT_CASES_PATH = Path("eval/test_cases.json")
 DEFAULT_OUTPUT_PATH = Path("eval/results.json")
 DEFAULT_TIMEOUT_SECONDS = 120.0
+DEFAULT_REQUEST_INTERVAL_SECONDS = 0.0
 
 CaseType = Literal["in_corpus", "out_of_corpus"]
 ResultStatus = Literal["pass", "fail"]
@@ -106,6 +107,11 @@ _CRITICAL_FACT_TOKENS = frozenset(
         "without",
     }
 )
+_DIAGNOSTIC_TOKEN_ALIASES = {
+    "permit": "may",
+    "permits": "may",
+    "permitted": "may",
+}
 _TOKEN_PATTERN = re.compile(r"[^\W_]+", flags=re.UNICODE)
 _REQUIRED_CITATION_STRINGS = (
     "chunk_id",
@@ -216,6 +222,15 @@ def build_parser() -> argparse.ArgumentParser:
             f"Per-request timeout in seconds (default: {DEFAULT_TIMEOUT_SECONDS:g})."
         ),
     )
+    parser.add_argument(
+        "--request-interval",
+        type=float,
+        default=DEFAULT_REQUEST_INTERVAL_SECONDS,
+        help=(
+            "Minimum pause between API requests in seconds "
+            f"(default: {DEFAULT_REQUEST_INTERVAL_SECONDS:g})."
+        ),
+    )
     return parser
 
 
@@ -250,6 +265,7 @@ async def evaluate_cases(
     cases: Sequence[EvaluationCase],
     api_url: str,
     timeout: float,
+    request_interval: float = DEFAULT_REQUEST_INTERVAL_SECONDS,
     transport: httpx.AsyncBaseTransport | None = None,
 ) -> list[CaseEvaluationResult]:
     normalized_api_url = normalize_api_url(api_url)
@@ -259,7 +275,9 @@ async def evaluate_cases(
         transport=transport,
     ) as client:
         results: list[CaseEvaluationResult] = []
-        for case in cases:
+        for case_index, case in enumerate(cases):
+            if case_index > 0 and request_interval > 0:
+                await asyncio.sleep(request_interval)
             results.append(
                 await _evaluate_case(
                     case=case,
@@ -276,12 +294,15 @@ async def run_evaluation(
     cases_path: Path,
     output_path: Path,
     timeout: float,
+    request_interval: float = DEFAULT_REQUEST_INTERVAL_SECONDS,
     transport: httpx.AsyncBaseTransport | None = None,
 ) -> EvaluationReport:
     if cases_path.resolve() == output_path.resolve():
         raise ValueError("The output path must differ from the cases path")
     if timeout <= 0 or not math.isfinite(timeout):
         raise ValueError("Timeout must be a finite number greater than zero")
+    if request_interval < 0 or not math.isfinite(request_interval):
+        raise ValueError("Request interval must be a finite non-negative number")
 
     normalized_api_url = normalize_api_url(api_url)
     cases = load_cases(cases_path)
@@ -289,12 +310,15 @@ async def run_evaluation(
         cases=cases,
         api_url=normalized_api_url,
         timeout=timeout,
+        request_interval=request_interval,
         transport=transport,
     )
     passed = sum(result.result == "pass" for result in results)
     failed = len(results) - passed
     report = EvaluationReport(
-        generated_at_utc=_utc_timestamp(),
+        generated_at_utc=datetime.now(UTC)
+        .isoformat(timespec="seconds")
+        .replace("+00:00", "Z"),
         api_url=normalized_api_url,
         cases_file=cases_path.name,
         overall_result="pass" if failed == 0 else "fail",
@@ -305,7 +329,13 @@ async def run_evaluation(
         ),
         results=results,
     )
-    _write_report(output_path=output_path, report=report)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    serialized_report = json.dumps(
+        report.model_dump(mode="json"),
+        ensure_ascii=False,
+        indent=2,
+    )
+    output_path.write_text(serialized_report + "\n", encoding="utf-8")
     return report
 
 
@@ -428,7 +458,12 @@ async def _evaluate_case(
     citation_errors = _citation_structure_errors(raw_payload)
     checks.citation_structure = not citation_errors
     notes.extend(citation_errors)
-    answer = _sanitized_answer(raw_payload)
+    raw_answer = raw_payload.get("answer") if isinstance(raw_payload, Mapping) else None
+    answer = (
+        _sanitize_text(raw_answer, limit=4000)
+        if isinstance(raw_answer, str) and raw_answer.strip()
+        else None
+    )
     cited_source_files = _cited_source_files(raw_payload)
 
     try:
@@ -632,15 +667,6 @@ def _cited_source_files(raw_payload: object) -> list[str]:
     return sorted(source_files)
 
 
-def _sanitized_answer(raw_payload: object) -> str | None:
-    if not isinstance(raw_payload, Mapping):
-        return None
-    answer = raw_payload.get("answer")
-    if not isinstance(answer, str) or not answer.strip():
-        return None
-    return _sanitize_text(answer, limit=4000)
-
-
 def _sanitize_text(value: str, *, limit: int) -> str:
     without_control_characters = "".join(
         character
@@ -659,7 +685,9 @@ def _canonical_source_file(value: str) -> str:
 def _diagnostic_tokens(value: str) -> list[str]:
     normalized = _normalized_text(value)
     return [
-        token for token in _TOKEN_PATTERN.findall(normalized) if token not in _STOPWORDS
+        _DIAGNOSTIC_TOKEN_ALIASES.get(token, token)
+        for token in _TOKEN_PATTERN.findall(normalized)
+        if token not in _STOPWORDS
     ]
 
 
@@ -682,20 +710,6 @@ def _positive_timeout(value: str) -> float:
     return parsed_value
 
 
-def _utc_timestamp() -> str:
-    return datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
-
-
-def _write_report(*, output_path: Path, report: EvaluationReport) -> None:
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    serialized_report = json.dumps(
-        report.model_dump(mode="json"),
-        ensure_ascii=False,
-        indent=2,
-    )
-    output_path.write_text(serialized_report + "\n", encoding="utf-8")
-
-
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     arguments = parser.parse_args(argv)
@@ -708,6 +722,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 cases_path=arguments.cases,
                 output_path=arguments.output,
                 timeout=arguments.timeout,
+                request_interval=arguments.request_interval,
             )
         )
     except (OSError, ValueError) as error:

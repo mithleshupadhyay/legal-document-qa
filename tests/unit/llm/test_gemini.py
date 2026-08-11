@@ -1,3 +1,4 @@
+import json
 import math
 from types import SimpleNamespace
 from typing import Any
@@ -90,7 +91,7 @@ async def test_embed_documents_normalizes_vectors_and_uses_document_task() -> No
     assert call["contents"] == ["first", "second"]
     assert call["config"].task_type == "RETRIEVAL_DOCUMENT"
     assert call["config"].output_dimensionality == 128
-    assert call["config"].auto_truncate is False
+    assert call["config"].auto_truncate is None
 
 
 async def test_embed_query_uses_question_answering_task() -> None:
@@ -184,6 +185,16 @@ async def test_grade_context_filters_unknown_ids_and_deduplicates_known_ids() ->
     prompt = client.models.generate_calls[0]["contents"]
     assert '<chunk id="chunk-1"' in prompt
     assert '<chunk id="chunk-2"' in prompt
+    assert client.models.generate_calls[0]["model"] == "gemini-3.5-flash"
+    schema = client.models.generate_calls[0]["config"].response_schema.model_dump(
+        by_alias=True,
+        exclude_none=True,
+    )
+    assert "additionalProperties" not in json.dumps(schema)
+    assert (
+        client.models.generate_calls[0]["config"].thinking_config.thinking_level
+        == "MINIMAL"
+    )
 
 
 async def test_grade_context_fails_closed_when_only_unknown_ids_are_returned() -> None:
@@ -277,10 +288,17 @@ async def test_generate_answer_uses_structured_grounded_prompt() -> None:
 
     assert generated_answer.cited_chunk_ids == ["chunk-1"]
     call = client.models.generate_calls[0]
+    assert call["model"] == "gemini-3.6-flash"
     assert "What notice is required?" in call["contents"]
     assert '<chunk id="chunk-1"' in call["contents"]
     assert call["config"].temperature == 0.0
     assert call["config"].response_mime_type == "application/json"
+    assert call["config"].thinking_config.thinking_level == "MINIMAL"
+    schema = call["config"].response_schema.model_dump(
+        by_alias=True,
+        exclude_none=True,
+    )
+    assert "additionalProperties" not in json.dumps(schema)
 
 
 async def test_generate_answer_requires_supporting_chunks() -> None:

@@ -1,8 +1,9 @@
 # LangGraph workflow
 
 The Q&A API runs a small, bounded `StateGraph`. Retrieval finds semantically
-similar chunks, an LLM checks whether those chunks explicitly answer the whole
-question, and generation is allowed only after that sufficiency check passes.
+similar chunks, a dedicated Gemini grader checks whether those chunks
+explicitly answer the whole question, and the separately configured answer
+model runs only after that sufficiency check passes.
 
 ```mermaid
 flowchart TD
@@ -19,16 +20,17 @@ flowchart TD
 
 ### `retrieve`
 
-Embeds the normalized question with Gemini and searches Pinecone using the
-configured `RETRIEVAL_TOP_K`. Pinecone applies the namespace and minimum-score
-filter before the resulting `RetrievedChunk` objects enter graph state. The
-node records the retrieved count plus chunk IDs and similarity scores in the
-safe trace.
+Embeds the normalized question with `GEMINI_EMBEDDING_MODEL` and searches
+Pinecone using the configured `RETRIEVAL_TOP_K`. Pinecone applies the namespace
+and minimum-score filter before the resulting `RetrievedChunk` objects enter
+graph state. The node records the retrieved count plus chunk IDs and similarity
+scores in the safe trace.
 
 ### `grade_context`
 
-Takes at most `CONTEXT_MAX_CHUNKS` candidates. With no candidates, it creates
-an unanswerable grade without calling the model. Otherwise, Gemini decides
+Takes at most `CONTEXT_MAX_CHUNKS` candidates, six by default. With no
+candidates, it creates an unanswerable grade without calling the model.
+Otherwise, `GEMINI_GRADING_MODEL` (`gemini-3.5-flash` by default) decides
 whether the evidence explicitly supports every material part of the question
 and returns `answerable`, `supporting_chunk_ids`, and a short reason.
 
@@ -60,9 +62,9 @@ inference or hallucination.
 ### `generate_answer`
 
 Selects only the retrieved chunks whose IDs were approved by the context
-grader. Gemini receives those chunks and returns a structured answer plus
-`cited_chunk_ids`. Reaching this node without an answerable grade is treated as
-an internal error.
+grader. `GEMINI_ANSWER_MODEL` (`gemini-3.6-flash` by default) receives those
+chunks and returns a structured answer plus `cited_chunk_ids`. Reaching this
+node without an answerable grade is treated as an internal error.
 
 ### `validate_citations`
 
@@ -71,9 +73,9 @@ non-empty, exactly equals the full set of IDs approved by the context grader,
 and every ID maps to a chunk retrieved during this run. Citing only some of the
 approved evidence is treated as under-citation and is not accepted.
 
-The model never supplies citation paths, titles, sections, scores, or excerpt
-text. After validation, the server constructs each `Citation` directly from
-the corresponding `RetrievedChunk`. If any generated ID is unknown or
+The answer model never supplies citation paths, titles, sections, scores, or
+excerpt text. After validation, the server constructs each `Citation` directly
+from the corresponding `RetrievedChunk`. If any generated ID is unknown or
 unapproved, any approved ID is omitted, or the generated list is empty,
 validation fails closed: the generated answer is replaced with the fixed
 refusal, status becomes `not_found`, and citations are empty.
@@ -86,6 +88,17 @@ Returns the deterministic response:
 > question.
 
 It always sets status to `not_found` and returns an empty citation list.
+
+## Model roles
+
+| Stage | Setting | Default |
+| --- | --- | --- |
+| Document and query embeddings | `GEMINI_EMBEDDING_MODEL` | `gemini-embedding-001` |
+| Evidence sufficiency | `GEMINI_GRADING_MODEL` | `gemini-3.5-flash` |
+| Grounded answer generation | `GEMINI_ANSWER_MODEL` | `gemini-3.6-flash` |
+
+The grader and answer model are configured independently, but both return
+structured JSON that is validated before graph state is updated.
 
 ## Graph state
 

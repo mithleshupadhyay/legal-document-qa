@@ -12,8 +12,9 @@ desktop notifications, and verify no key is visible in command history.
 ## 0:45–1:30 — Setup
 
 - Show `.env.example`, not `.env`.
-- Point out the Gemini model, 768-dimensional embeddings, Pinecone index,
-  namespace, score threshold, and graph recursion limit.
+- Point out the Gemini embedding, grading, and answer models, 768-dimensional
+  embeddings, Pinecone index, namespace, score threshold, and graph recursion
+  limit.
 - Run `poetry install` only if it will finish quickly; otherwise show that the
   locked environment is already installed.
 
@@ -60,10 +61,15 @@ Ask `Who won civil suit CV-2024-8812?`.
 
 ## 6:30–7:15 — Evaluation and engineering checks
 
-- Run `poetry run evaluate --api-url http://127.0.0.1:8000`.
-- Show `eval/results.json`, including the three adversarial out-of-corpus cases
-  and one honest failure/fix note if tuning found an issue.
-- Run or show the latest output of `make check`.
+- Show the documented command
+  `poetry run evaluate --api-url http://127.0.0.1:8000 --request-interval 15`
+  and explain that pacing protects constrained provider tiers. Do not wait for
+  the full suite during the recording.
+- Open the checked-in `eval/results.json` from the reviewed live run. Show the
+  15/15 summary, the cross-document case, and the three adversarial
+  out-of-corpus cases.
+- Run `make check`; the local provider fakes keep this step quick and
+  deterministic.
 
 ## 7:15–7:45 — Trade-offs
 

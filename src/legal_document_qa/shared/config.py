@@ -23,9 +23,13 @@ class Settings(BaseSettings):
         default=SecretStr(""),
         validation_alias="GEMINI_API_KEY",
     )
-    gemini_generation_model: str = Field(
-        default="gemini-2.5-flash",
-        validation_alias="GEMINI_GENERATION_MODEL",
+    gemini_grading_model: str = Field(
+        default="gemini-3.5-flash",
+        validation_alias="GEMINI_GRADING_MODEL",
+    )
+    gemini_answer_model: str = Field(
+        default="gemini-3.6-flash",
+        validation_alias="GEMINI_ANSWER_MODEL",
     )
     gemini_embedding_model: str = Field(
         default="gemini-embedding-001",
@@ -99,7 +103,7 @@ class Settings(BaseSettings):
         validation_alias="RETRIEVAL_MIN_SCORE",
     )
     context_max_chunks: int = Field(
-        default=4,
+        default=6,
         ge=1,
         le=10,
         validation_alias="CONTEXT_MAX_CHUNKS",

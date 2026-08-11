@@ -4,6 +4,7 @@ import pytest
 from fastapi import Response
 from fastapi.testclient import TestClient
 
+from legal_document_qa import main as main_module
 from legal_document_qa.api import health
 from legal_document_qa.main import app
 from legal_document_qa.shared.config import Settings
@@ -27,7 +28,15 @@ def test_liveness_reports_uptime() -> None:
     assert response.json()["uptime_seconds"] >= 0
 
 
-def test_readiness_fails_safely_without_credentials() -> None:
+def test_readiness_fails_safely_without_credentials(monkeypatch) -> None:
+    unconfigured_settings = Settings(
+        _env_file=None,
+        GEMINI_API_KEY="",
+        PINECONE_API_KEY="",
+    )
+    monkeypatch.setattr(main_module, "settings", unconfigured_settings)
+    monkeypatch.setattr(health, "settings", unconfigured_settings)
+
     with TestClient(app) as client:
         response = client.get("/readiness")
 

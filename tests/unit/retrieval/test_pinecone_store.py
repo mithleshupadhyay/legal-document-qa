@@ -2,6 +2,7 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
+from pinecone.errors import NotFoundError
 
 from legal_document_qa.retrieval.pinecone_store import PineconeVectorStore
 from legal_document_qa.shared.config import Settings
@@ -16,6 +17,7 @@ class FakePineconeIndex:
         self.matches: list[Any] = []
         self.query_calls: list[dict[str, Any]] = []
         self.delete_calls: list[dict[str, Any]] = []
+        self.delete_error: Exception | None = None
         self.upsert_calls: list[dict[str, Any]] = []
         self.upserted_count_override: int | None = None
         self.namespace_counts: list[int] = [0]
@@ -28,6 +30,8 @@ class FakePineconeIndex:
 
     async def delete(self, **kwargs: Any) -> None:
         self.delete_calls.append(kwargs)
+        if self.delete_error is not None:
+            raise self.delete_error
 
     async def upsert(self, **kwargs: Any) -> Any:
         self.upsert_calls.append(kwargs)
@@ -302,6 +306,19 @@ async def test_reset_namespace_deletes_only_configured_namespace() -> None:
             "timeout": 5.0,
         }
     ]
+
+
+async def test_reset_namespace_accepts_missing_namespace_as_already_empty() -> None:
+    client = FakePineconeClient()
+    client.index.delete_error = NotFoundError("Namespace not found")
+    store = PineconeVectorStore(
+        settings=_settings(),
+        client=client,  # type: ignore[arg-type]
+    )
+
+    await store.reset_namespace()
+
+    assert len(client.index.delete_calls) == 1
 
 
 async def test_wait_for_namespace_vector_count_polls_until_exact_count(

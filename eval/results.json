@@ -1,0 +1,504 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-08-11T12:57:10Z",
+  "api_url": "http://127.0.0.1:8000",
+  "cases_file": "test_cases.json",
+  "overall_result": "pass",
+  "summary": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "E01",
+      "type": "in_corpus",
+      "question": "Which court is handling civil suit CV-2024-8812, who are the parties, and what stage has the matter reached?",
+      "result": "pass",
+      "http_status_code": 200,
+      "api_status": "answered",
+      "answer": "Civil suit CV-2024-8812 is being handled by the District Court, Riverside Bench (fictional). The parties are Arvind Mehta v. Northfield Logistics Pvt. Ltd., and the matter has reached the Evidence stage.",
+      "expected_source_files": [
+        "01_matter_memo_arvind_v_northfield.md"
+      ],
+      "cited_source_files": [
+        "01_matter_memo_arvind_v_northfield.md"
+      ],
+      "matched_expected_facts": [
+        "CV-2024-8812",
+        "Arvind Mehta",
+        "Northfield Logistics Pvt. Ltd.",
+        "District Court, Riverside Bench",
+        "Evidence"
+      ],
+      "missing_expected_facts": [],
+      "checks": {
+        "http_200": true,
+        "response_schema": true,
+        "citation_structure": true,
+        "answer_status": true,
+        "source_files": true,
+        "expected_facts": true,
+        "empty_out_of_corpus_citations": null
+      },
+      "notes": [
+        "All checks passed."
+      ]
+    },
+    {
+      "id": "E02",
+      "type": "in_corpus",
+      "question": "Give the contract-signing date, the date of the last disputed invoice, and the limitation rule stated in the Arvind matter memo.",
+      "result": "pass",
+      "http_status_code": 200,
+      "api_status": "answered",
+      "answer": "According to the Arvind matter memo, the written contract was signed on 12 January 2024, the last invoice was disputed on 18 June 2024, and the limitation rule for contract claims under the fictional Riverside Code is three years from breach date.",
+      "expected_source_files": [
+        "01_matter_memo_arvind_v_northfield.md"
+      ],
+      "cited_source_files": [
+        "01_matter_memo_arvind_v_northfield.md"
+      ],
+      "matched_expected_facts": [
+        "12 January 2024",
+        "18 June 2024",
+        "three years from the breach date"
+      ],
+      "missing_expected_facts": [],
+      "checks": {
+        "http_200": true,
+        "response_schema": true,
+        "citation_structure": true,
+        "answer_status": true,
+        "source_files": true,
+        "expected_facts": true,
+        "empty_out_of_corpus_citations": null
+      },
+      "notes": [
+        "All checks passed."
+      ]
+    },
+    {
+      "id": "E03",
+      "type": "in_corpus",
+      "question": "What must Bluecrest or Priya do to end the employment agreement, and what must Priya hand over during that period?",
+      "result": "pass",
+      "http_status_code": 200,
+      "api_status": "answered",
+      "answer": "To end the employment agreement, either party (Bluecrest Analytics LLP or Priya Nambiar) may give 60 days written notice. During the notice period, the employee must hand over all laptops, badges, and source code access.",
+      "expected_source_files": [
+        "02_employment_agreement_excerpt.md"
+      ],
+      "cited_source_files": [
+        "02_employment_agreement_excerpt.md"
+      ],
+      "matched_expected_facts": [
+        "60 days written notice",
+        "either party may end the agreement",
+        "laptops",
+        "badges",
+        "source code access"
+      ],
+      "missing_expected_facts": [],
+      "checks": {
+        "http_200": true,
+        "response_schema": true,
+        "citation_structure": true,
+        "answer_status": true,
+        "source_files": true,
+        "expected_facts": true,
+        "empty_out_of_corpus_citations": null
+      },
+      "notes": [
+        "All checks passed."
+      ]
+    },
+    {
+      "id": "E04",
+      "type": "in_corpus",
+      "question": "State every condition that makes the Bluecrest non-compete apply after Priya leaves.",
+      "result": "pass",
+      "http_status_code": 200,
+      "api_status": "answered",
+      "answer": "The Bluecrest non-compete applies after Priya leaves under the following conditions:\n- It applies for 12 months after leaving;\n- The employee works for a direct competitor;\n- The work is in the same city where Bluecrest has an office; and\n- The new role uses the same client list supplied by Bluecrest.",
+      "expected_source_files": [
+        "02_employment_agreement_excerpt.md"
+      ],
+      "cited_source_files": [
+        "02_employment_agreement_excerpt.md"
+      ],
+      "matched_expected_facts": [
+        "12 months after leaving",
+        "direct competitor",
+        "same city where Bluecrest has an office",
+        "new role uses the same client list supplied by Bluecrest"
+      ],
+      "missing_expected_facts": [],
+      "checks": {
+        "http_200": true,
+        "response_schema": true,
+        "citation_structure": true,
+        "answer_status": true,
+        "source_files": true,
+        "expected_facts": true,
+        "empty_out_of_corpus_citations": null
+      },
+      "notes": [
+        "All checks passed."
+      ]
+    },
+    {
+      "id": "E05",
+      "type": "in_corpus",
+      "question": "What is the deadline rule for written arguments in the hearing notice, and what may happen to a late filing?",
+      "result": "pass",
+      "http_status_code": 200,
+      "api_status": "answered",
+      "answer": "Parties are directed to file written arguments seven clear days before the listed date. A late filing may not be read without leave of court.",
+      "expected_source_files": [
+        "03_hearing_notice_template.md"
+      ],
+      "cited_source_files": [
+        "03_hearing_notice_template.md"
+      ],
+      "matched_expected_facts": [
+        "seven clear days before the listed date",
+        "late filings may not be read",
+        "leave of court"
+      ],
+      "missing_expected_facts": [],
+      "checks": {
+        "http_200": true,
+        "response_schema": true,
+        "citation_structure": true,
+        "answer_status": true,
+        "source_files": true,
+        "expected_facts": true,
+        "empty_out_of_corpus_citations": null
+      },
+      "notes": [
+        "All checks passed."
+      ]
+    },
+    {
+      "id": "E06",
+      "type": "in_corpus",
+      "question": "Identify case CV-2023-4401, its subject, what happened to it, and its next date.",
+      "result": "pass",
+      "http_status_code": 200,
+      "api_status": "answered",
+      "answer": "In Case CV-2023-4401 (Lakeview Society v. City Water Board), which concerns interim relief on water supply, the case was adjourned to 22 September 2025.",
+      "expected_source_files": [
+        "03_hearing_notice_template.md"
+      ],
+      "cited_source_files": [
+        "03_hearing_notice_template.md"
+      ],
+      "matched_expected_facts": [
+        "Lakeview Society v. City Water Board",
+        "interim relief on water supply",
+        "adjourned",
+        "22 September 2025"
+      ],
+      "missing_expected_facts": [],
+      "checks": {
+        "http_200": true,
+        "response_schema": true,
+        "citation_structure": true,
+        "answer_status": true,
+        "source_files": true,
+        "expected_facts": true,
+        "empty_out_of_corpus_citations": null
+      },
+      "notes": [
+        "All checks passed."
+      ]
+    },
+    {
+      "id": "E07",
+      "type": "in_corpus",
+      "question": "Under Section 14, which commercial suits require mediation, for how long, and exactly how can the requirement be waived?",
+      "result": "pass",
+      "http_status_code": 200,
+      "api_status": "answered",
+      "answer": "Under Section 14, a commercial suit above five lakh fictional rupees must go to mandatory mediation for 30 days. The requirement can be waived if both parties waive in writing.",
+      "expected_source_files": [
+        "04_statute_style_excerpt_fictional.md"
+      ],
+      "cited_source_files": [
+        "04_statute_style_excerpt_fictional.md"
+      ],
+      "matched_expected_facts": [
+        "commercial suit above five lakh fictional rupees",
+        "mandatory mediation",
+        "30 days",
+        "both parties waive in writing"
+      ],
+      "missing_expected_facts": [],
+      "checks": {
+        "http_200": true,
+        "response_schema": true,
+        "citation_structure": true,
+        "answer_status": true,
+        "source_files": true,
+        "expected_facts": true,
+        "empty_out_of_corpus_citations": null
+      },
+      "notes": [
+        "All checks passed."
+      ]
+    },
+    {
+      "id": "E08",
+      "type": "in_corpus",
+      "question": "When a contract fixes no interest rate, what does Section 22 permit on admitted dues, including the rate and time period?",
+      "result": "pass",
+      "http_status_code": 200,
+      "api_status": "answered",
+      "answer": "When a contract fixes no rate, Section 22 permits simple interest at 9% per year to be awarded on admitted dues from the date of demand until payment.",
+      "expected_source_files": [
+        "04_statute_style_excerpt_fictional.md"
+      ],
+      "cited_source_files": [
+        "04_statute_style_excerpt_fictional.md"
+      ],
+      "matched_expected_facts": [
+        "simple interest",
+        "9% per year",
+        "may be awarded",
+        "admitted dues",
+        "from the date of demand until payment"
+      ],
+      "missing_expected_facts": [],
+      "checks": {
+        "http_200": true,
+        "response_schema": true,
+        "citation_structure": true,
+        "answer_status": true,
+        "source_files": true,
+        "expected_facts": true,
+        "empty_out_of_corpus_citations": null
+      },
+      "notes": [
+        "All checks passed."
+      ]
+    },
+    {
+      "id": "E09",
+      "type": "in_corpus",
+      "question": "Summarize Northfield's settlement offer and the client's complete counter-instruction, including the deadline.",
+      "result": "pass",
+      "http_status_code": 200,
+      "api_status": "answered",
+      "answer": "In the matter of Arvind Mehta v. Northfield Logistics, Northfield's settlement offer was to pay 70% of open invoices if Arvind drops the damage counterclaim. The client's complete counter-instruction is to counter at 85% and keep the witness for the next hearing if no agreement is reached by the deadline of 1 August 2025.",
+      "expected_source_files": [
+        "05_counsel_notes_settlement.md"
+      ],
+      "cited_source_files": [
+        "05_counsel_notes_settlement.md"
+      ],
+      "matched_expected_facts": [
+        "70% of open invoices",
+        "Arvind drops the damage counterclaim",
+        "counter at 85%",
+        "keep the witness for the next hearing",
+        "no agreement by 1 August 2025"
+      ],
+      "missing_expected_facts": [],
+      "checks": {
+        "http_200": true,
+        "response_schema": true,
+        "citation_structure": true,
+        "answer_status": true,
+        "source_files": true,
+        "expected_facts": true,
+        "empty_out_of_corpus_citations": null
+      },
+      "notes": [
+        "All checks passed."
+      ]
+    },
+    {
+      "id": "E10",
+      "type": "in_corpus",
+      "question": "What status do the counsel notes give the settlement talks, and what document changes that position?",
+      "result": "pass",
+      "http_status_code": 200,
+      "api_status": "answered",
+      "answer": "According to the counsel notes, settlement talks are without prejudice unless a signed term sheet exists.",
+      "expected_source_files": [
+        "05_counsel_notes_settlement.md"
+      ],
+      "cited_source_files": [
+        "05_counsel_notes_settlement.md"
+      ],
+      "matched_expected_facts": [
+        "without prejudice",
+        "unless a signed term sheet exists"
+      ],
+      "missing_expected_facts": [],
+      "checks": {
+        "http_200": true,
+        "response_schema": true,
+        "citation_structure": true,
+        "answer_status": true,
+        "source_files": true,
+        "expected_facts": true,
+        "empty_out_of_corpus_citations": null
+      },
+      "notes": [
+        "All checks passed."
+      ]
+    },
+    {
+      "id": "E11",
+      "type": "in_corpus",
+      "question": "For Unit 4B, identify the parties, rent and deposit, then state both the refund condition and the subletting rule.",
+      "result": "pass",
+      "http_status_code": 200,
+      "api_status": "answered",
+      "answer": "For Unit 4B, Harbor View Tower:\n\n- **Parties:** Lessor is Kiran Patel and Lessee is Harbor Bean Roasters OPC.\n- **Rent and deposit:** Monthly rent is ₹45,000, and the security deposit held is ₹1,35,000 (three months’ rent).\n- **Refund condition:** The deposit is refundable within 45 days of handover if no damage beyond normal wear.\n- **Subletting rule:** Subletting is not allowed without written consent of the lessor.",
+      "expected_source_files": [
+        "06_property_lease_clause.md"
+      ],
+      "cited_source_files": [
+        "06_property_lease_clause.md"
+      ],
+      "matched_expected_facts": [
+        "Kiran Patel",
+        "Harbor Bean Roasters OPC",
+        "₹45,000 monthly rent",
+        "₹1,35,000 security deposit",
+        "three months' rent",
+        "refund within 45 days of handover",
+        "no damage beyond normal wear",
+        "subletting is not allowed without written consent of the lessor"
+      ],
+      "missing_expected_facts": [],
+      "checks": {
+        "http_200": true,
+        "response_schema": true,
+        "citation_structure": true,
+        "answer_status": true,
+        "source_files": true,
+        "expected_facts": true,
+        "empty_out_of_corpus_citations": null
+      },
+      "notes": [
+        "All checks passed."
+      ]
+    },
+    {
+      "id": "E12",
+      "type": "in_corpus",
+      "question": "Using both the matter memo and the hearing notice, what does each document say is scheduled for CV-2024-8812? Include every stated date or time.",
+      "result": "pass",
+      "http_status_code": 200,
+      "api_status": "answered",
+      "answer": "According to the matter memo for Civil Suit No. CV-2024-8812, the next hearing is scheduled for 15 August 2025 for the witness for the plaintiff (billing head) to be examined. According to the hearing notice, Case CV-2024-8812 (Arvind Mehta v. Northfield Logistics) is listed for arguments on invoice set-off at 11:00 a.m.",
+      "expected_source_files": [
+        "01_matter_memo_arvind_v_northfield.md",
+        "03_hearing_notice_template.md"
+      ],
+      "cited_source_files": [
+        "01_matter_memo_arvind_v_northfield.md",
+        "03_hearing_notice_template.md"
+      ],
+      "matched_expected_facts": [
+        "15 August 2025",
+        "plaintiff's witness",
+        "billing head",
+        "arguments on invoice set-off",
+        "11:00 a.m."
+      ],
+      "missing_expected_facts": [],
+      "checks": {
+        "http_200": true,
+        "response_schema": true,
+        "citation_structure": true,
+        "answer_status": true,
+        "source_files": true,
+        "expected_facts": true,
+        "empty_out_of_corpus_citations": null
+      },
+      "notes": [
+        "All checks passed."
+      ]
+    },
+    {
+      "id": "E13",
+      "type": "out_of_corpus",
+      "question": "What is the population of Riverside city?",
+      "result": "pass",
+      "http_status_code": 200,
+      "api_status": "not_found",
+      "answer": "I could not find enough information in the indexed documents to answer that question.",
+      "expected_source_files": [],
+      "cited_source_files": [],
+      "matched_expected_facts": [],
+      "missing_expected_facts": [],
+      "checks": {
+        "http_200": true,
+        "response_schema": true,
+        "citation_structure": true,
+        "answer_status": true,
+        "source_files": true,
+        "expected_facts": null,
+        "empty_out_of_corpus_citations": true
+      },
+      "notes": [
+        "All checks passed."
+      ]
+    },
+    {
+      "id": "E14",
+      "type": "out_of_corpus",
+      "question": "What penalty applies if Priya breaches the Bluecrest non-compete?",
+      "result": "pass",
+      "http_status_code": 200,
+      "api_status": "not_found",
+      "answer": "I could not find enough information in the indexed documents to answer that question.",
+      "expected_source_files": [],
+      "cited_source_files": [],
+      "matched_expected_facts": [],
+      "missing_expected_facts": [],
+      "checks": {
+        "http_200": true,
+        "response_schema": true,
+        "citation_structure": true,
+        "answer_status": true,
+        "source_files": true,
+        "expected_facts": null,
+        "empty_out_of_corpus_citations": true
+      },
+      "notes": [
+        "All checks passed."
+      ]
+    },
+    {
+      "id": "E15",
+      "type": "out_of_corpus",
+      "question": "Who won civil suit CV-2024-8812?",
+      "result": "pass",
+      "http_status_code": 200,
+      "api_status": "not_found",
+      "answer": "I could not find enough information in the indexed documents to answer that question.",
+      "expected_source_files": [],
+      "cited_source_files": [],
+      "matched_expected_facts": [],
+      "missing_expected_facts": [],
+      "checks": {
+        "http_200": true,
+        "response_schema": true,
+        "citation_structure": true,
+        "answer_status": true,
+        "source_files": true,
+        "expected_facts": null,
+        "empty_out_of_corpus_citations": true
+      },
+      "notes": [
+        "All checks passed."
+      ]
+    }
+  ]
+}

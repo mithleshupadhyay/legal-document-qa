@@ -53,12 +53,14 @@ async def ingest_corpus(
 ) -> IngestionResult:
     """Load, chunk, embed, and upsert the configured corpus."""
 
-    _validate_ingestion_options(
-        namespace=namespace,
-        embedding_dimension=embedding_dimension,
-        embedding_batch_size=embedding_batch_size,
-        upsert_batch_size=upsert_batch_size,
-    )
+    if not namespace.strip():
+        raise ValueError("namespace must not be empty")
+    if embedding_dimension < 1:
+        raise ValueError("embedding_dimension must be greater than zero")
+    if embedding_batch_size < 1:
+        raise ValueError("embedding_batch_size must be greater than zero")
+    if upsert_batch_size < 1:
+        raise ValueError("upsert_batch_size must be greater than zero")
 
     logger.info(
         f"[IngestionService] Ingestion started corpus_path={corpus_path} "
@@ -92,7 +94,13 @@ async def ingest_corpus(
     for batch_start in range(0, len(chunks), embedding_batch_size):
         embedding_chunks = chunks[batch_start : batch_start + embedding_batch_size]
         embeddings = await embedding_gateway.embed_documents(
-            texts=[_embedding_text(chunk) for chunk in embedding_chunks]
+            texts=[
+                (
+                    f"Document: {chunk.document_title}\n"
+                    f"Section: {chunk.section}\n\n{chunk.text}"
+                )
+                for chunk in embedding_chunks
+            ]
         )
         _validate_embeddings(
             chunks=embedding_chunks,
@@ -135,27 +143,6 @@ async def ingest_corpus(
         chunks_upserted=chunks_upserted,
         namespace_reset=reset_namespace,
     )
-
-
-def _validate_ingestion_options(
-    *,
-    namespace: str,
-    embedding_dimension: int,
-    embedding_batch_size: int,
-    upsert_batch_size: int,
-) -> None:
-    if not namespace.strip():
-        raise ValueError("namespace must not be empty")
-    if embedding_dimension < 1:
-        raise ValueError("embedding_dimension must be greater than zero")
-    if embedding_batch_size < 1:
-        raise ValueError("embedding_batch_size must be greater than zero")
-    if upsert_batch_size < 1:
-        raise ValueError("upsert_batch_size must be greater than zero")
-
-
-def _embedding_text(chunk: DocumentChunk) -> str:
-    return f"Document: {chunk.document_title}\nSection: {chunk.section}\n\n{chunk.text}"
 
 
 def _validate_embeddings(

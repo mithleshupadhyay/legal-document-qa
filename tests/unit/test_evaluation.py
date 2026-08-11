@@ -61,6 +61,7 @@ def test_parser_defaults_to_local_http_api_and_eval_paths() -> None:
     assert arguments.cases == Path("eval/test_cases.json")
     assert arguments.output == Path("eval/results.json")
     assert arguments.timeout == 120.0
+    assert arguments.request_interval == 0.0
 
 
 @pytest.mark.parametrize(
@@ -91,6 +92,11 @@ def test_parser_defaults_to_local_http_api_and_eval_paths() -> None:
             "A party may waive the process orally.",
             False,
         ),
+        (
+            "may be awarded",
+            "Section 22 permits simple interest to be awarded.",
+            True,
+        ),
     ],
 )
 def test_diagnostic_fact_matching_is_normalized_but_keeps_qualifiers(
@@ -109,6 +115,7 @@ def test_diagnostic_fact_matching_is_normalized_but_keeps_qualifiers(
 
 @pytest.mark.asyncio
 async def test_run_evaluation_posts_every_question_and_writes_sanitized_results(
+    monkeypatch,
     tmp_path: Path,
 ) -> None:
     cases_path = tmp_path / "test_cases.json"
@@ -133,6 +140,12 @@ async def test_run_evaluation_posts_every_question_and_writes_sanitized_results(
         ],
     )
     requests: list[httpx.Request] = []
+    sleep_calls: list[float] = []
+
+    async def record_sleep(delay: float) -> None:
+        sleep_calls.append(delay)
+
+    monkeypatch.setattr(evaluation.asyncio, "sleep", record_sleep)
 
     def handler(request: httpx.Request) -> httpx.Response:
         requests.append(request)
@@ -165,10 +178,12 @@ async def test_run_evaluation_posts_every_question_and_writes_sanitized_results(
         cases_path=cases_path,
         output_path=output_path,
         timeout=2.0,
+        request_interval=0.25,
         transport=httpx.MockTransport(handler),
     )
 
     assert len(requests) == 2
+    assert sleep_calls == [0.25]
     assert cases_path.read_bytes() == original_cases
     assert report.api_url == "http://example.test/api"
     assert report.overall_result == "pass"
