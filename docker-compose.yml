@@ -1,0 +1,27 @@
+name: legal-document-qa
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: legal-document-qa:local
+    env_file:
+      - path: ${ENV_FILE:-.env}
+        required: false
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen('http://localhost:8000/readiness', timeout=5).read()
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    init: true
+    restart: unless-stopped

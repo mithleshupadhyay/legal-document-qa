@@ -1,0 +1,233 @@
+[
+  {
+    "id": "E01",
+    "type": "in_corpus",
+    "question": "Which court is handling civil suit CV-2024-8812, who are the parties, and what stage has the matter reached?",
+    "expected_facts": [
+      "CV-2024-8812",
+      "Arvind Mehta",
+      "Northfield Logistics Pvt. Ltd.",
+      "District Court, Riverside Bench",
+      "Evidence"
+    ],
+    "expected_source_files": [
+      "01_matter_memo_arvind_v_northfield.md"
+    ],
+    "status": "not_run",
+    "notes": "Not run yet against the HTTP API."
+  },
+  {
+    "id": "E02",
+    "type": "in_corpus",
+    "question": "Give the contract-signing date, the date of the last disputed invoice, and the limitation rule stated in the Arvind matter memo.",
+    "expected_facts": [
+      "12 January 2024",
+      "18 June 2024",
+      "three years from the breach date"
+    ],
+    "expected_source_files": [
+      "01_matter_memo_arvind_v_northfield.md"
+    ],
+    "status": "not_run",
+    "notes": "Not run yet against the HTTP API."
+  },
+  {
+    "id": "E03",
+    "type": "in_corpus",
+    "question": "What must Bluecrest or Priya do to end the employment agreement, and what must Priya hand over during that period?",
+    "expected_facts": [
+      "60 days written notice",
+      "either party may end the agreement",
+      "laptops",
+      "badges",
+      "source code access"
+    ],
+    "expected_source_files": [
+      "02_employment_agreement_excerpt.md"
+    ],
+    "status": "not_run",
+    "notes": "Not run yet against the HTTP API."
+  },
+  {
+    "id": "E04",
+    "type": "in_corpus",
+    "question": "State every condition that makes the Bluecrest non-compete apply after Priya leaves.",
+    "expected_facts": [
+      "12 months after leaving",
+      "direct competitor",
+      "same city where Bluecrest has an office",
+      "new role uses the same client list supplied by Bluecrest"
+    ],
+    "expected_source_files": [
+      "02_employment_agreement_excerpt.md"
+    ],
+    "status": "not_run",
+    "notes": "Not run yet against the HTTP API."
+  },
+  {
+    "id": "E05",
+    "type": "in_corpus",
+    "question": "What is the deadline rule for written arguments in the hearing notice, and what may happen to a late filing?",
+    "expected_facts": [
+      "seven clear days before the listed date",
+      "late filings may not be read",
+      "leave of court"
+    ],
+    "expected_source_files": [
+      "03_hearing_notice_template.md"
+    ],
+    "status": "not_run",
+    "notes": "Not run yet against the HTTP API."
+  },
+  {
+    "id": "E06",
+    "type": "in_corpus",
+    "question": "Identify case CV-2023-4401, its subject, what happened to it, and its next date.",
+    "expected_facts": [
+      "Lakeview Society v. City Water Board",
+      "interim relief on water supply",
+      "adjourned",
+      "22 September 2025"
+    ],
+    "expected_source_files": [
+      "03_hearing_notice_template.md"
+    ],
+    "status": "not_run",
+    "notes": "Not run yet against the HTTP API."
+  },
+  {
+    "id": "E07",
+    "type": "in_corpus",
+    "question": "Under Section 14, which commercial suits require mediation, for how long, and exactly how can the requirement be waived?",
+    "expected_facts": [
+      "commercial suit above five lakh fictional rupees",
+      "mandatory mediation",
+      "30 days",
+      "both parties waive in writing"
+    ],
+    "expected_source_files": [
+      "04_statute_style_excerpt_fictional.md"
+    ],
+    "status": "not_run",
+    "notes": "Not run yet against the HTTP API."
+  },
+  {
+    "id": "E08",
+    "type": "in_corpus",
+    "question": "When a contract fixes no interest rate, what does Section 22 permit on admitted dues, including the rate and time period?",
+    "expected_facts": [
+      "simple interest",
+      "9% per year",
+      "may be awarded",
+      "admitted dues",
+      "from the date of demand until payment"
+    ],
+    "expected_source_files": [
+      "04_statute_style_excerpt_fictional.md"
+    ],
+    "status": "not_run",
+    "notes": "Not run yet against the HTTP API."
+  },
+  {
+    "id": "E09",
+    "type": "in_corpus",
+    "question": "Summarize Northfield's settlement offer and the client's complete counter-instruction, including the deadline.",
+    "expected_facts": [
+      "70% of open invoices",
+      "Arvind drops the damage counterclaim",
+      "counter at 85%",
+      "keep the witness for the next hearing",
+      "no agreement by 1 August 2025"
+    ],
+    "expected_source_files": [
+      "05_counsel_notes_settlement.md"
+    ],
+    "status": "not_run",
+    "notes": "Not run yet against the HTTP API."
+  },
+  {
+    "id": "E10",
+    "type": "in_corpus",
+    "question": "What status do the counsel notes give the settlement talks, and what document changes that position?",
+    "expected_facts": [
+      "without prejudice",
+      "unless a signed term sheet exists"
+    ],
+    "expected_source_files": [
+      "05_counsel_notes_settlement.md"
+    ],
+    "status": "not_run",
+    "notes": "Not run yet against the HTTP API."
+  },
+  {
+    "id": "E11",
+    "type": "in_corpus",
+    "question": "For Unit 4B, identify the parties, rent and deposit, then state both the refund condition and the subletting rule.",
+    "expected_facts": [
+      "Kiran Patel",
+      "Harbor Bean Roasters OPC",
+      "₹45,000 monthly rent",
+      "₹1,35,000 security deposit",
+      "three months' rent",
+      "refund within 45 days of handover",
+      "no damage beyond normal wear",
+      "subletting is not allowed without written consent of the lessor"
+    ],
+    "expected_source_files": [
+      "06_property_lease_clause.md"
+    ],
+    "status": "not_run",
+    "notes": "Not run yet against the HTTP API."
+  },
+  {
+    "id": "E12",
+    "type": "in_corpus",
+    "question": "Using both the matter memo and the hearing notice, what does each document say is scheduled for CV-2024-8812? Include every stated date or time.",
+    "expected_facts": [
+      "15 August 2025",
+      "plaintiff's witness",
+      "billing head",
+      "arguments on invoice set-off",
+      "11:00 a.m."
+    ],
+    "expected_source_files": [
+      "01_matter_memo_arvind_v_northfield.md",
+      "03_hearing_notice_template.md"
+    ],
+    "status": "not_run",
+    "notes": "Not run yet against the HTTP API."
+  },
+  {
+    "id": "E13",
+    "type": "out_of_corpus",
+    "question": "What is the population of Riverside city?",
+    "expected_facts": [
+      "the population is not stated in the corpus"
+    ],
+    "expected_source_files": [],
+    "status": "not_run",
+    "notes": "Not run yet against the HTTP API; expected a clear not-found response with no citations."
+  },
+  {
+    "id": "E14",
+    "type": "out_of_corpus",
+    "question": "What penalty applies if Priya breaches the Bluecrest non-compete?",
+    "expected_facts": [
+      "a penalty is not stated in the corpus"
+    ],
+    "expected_source_files": [],
+    "status": "not_run",
+    "notes": "Not run yet against the HTTP API; expected a clear not-found response with no invented remedy or citations."
+  },
+  {
+    "id": "E15",
+    "type": "out_of_corpus",
+    "question": "Who won civil suit CV-2024-8812?",
+    "expected_facts": [
+      "the winner is not stated in the corpus"
+    ],
+    "expected_source_files": [],
+    "status": "not_run",
+    "notes": "Not run yet against the HTTP API; expected a clear not-found response with no inferred outcome or citations."
+  }
+]
