@@ -17,14 +17,13 @@ service for vector storage and retrieval.
 
 | Deliverable | Current Value |
 |---|---|
-| Git repository | `TO_BE_ADDED_BEFORE_SUBMISSION` |
-| 5–10 minute demo video | `TO_BE_RECORDED_BEFORE_SUBMISSION` |
+| Git repository | [github.com/mithleshupadhyay/legal-document-qa](https://github.com/mithleshupadhyay/legal-document-qa) |
+| 5–10 minute demo video | [Watch the unlisted YouTube walkthrough](https://youtu.be/Tx-wXLIYdDg) |
 | Live Pinecone/Gemini evaluation score | **15/15 passed** on 11 August 2026 — see [eval/results.json](eval/results.json) |
 
-The repository and video placeholders are intentional and must be replaced
-after those artifacts are published. The evaluated report is sanitized and
-safe to commit; no API keys, prompts, or raw provider responses are recorded.
-The recording sequence is in [docs/demo-script.md](docs/demo-script.md).
+The evaluated report is sanitized and safe to commit; no API keys, prompts, or
+raw provider responses are recorded. The walkthrough follows the sequence in
+[docs/demo-script.md](docs/demo-script.md).
 
 ## Quick Start
 
