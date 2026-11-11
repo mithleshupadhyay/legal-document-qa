@@ -13,12 +13,11 @@ service for vector storage and retrieval.
 > demo, not legal advice, and must not be used with real client, Legixo
 > production, or other confidential data.
 
-## Submission
+## Demo and Evaluation
 
-| Deliverable | Current Value |
+| Item | Result |
 |---|---|
-| Git repository | [github.com/mithleshupadhyay/legal-document-qa](https://github.com/mithleshupadhyay/legal-document-qa) |
-| 5–10 minute demo video | [Watch the unlisted YouTube walkthrough](https://youtu.be/Tx-wXLIYdDg) |
+| Demo video | [Watch the YouTube walkthrough](https://youtu.be/Tx-wXLIYdDg) |
 | Live Pinecone/Gemini evaluation score | **15/15 passed** on 11 August 2026 — see [eval/results.json](eval/results.json) |
 
 The evaluated report is sanitized and safe to commit; no API keys, prompts, or
